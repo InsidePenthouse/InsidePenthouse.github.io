@@ -7813,22 +7813,40 @@ pre.ph-debug{margin:6px auto 0;max-width:375px;width:100%;padding:6px 8px;border
 .ph-phone-root[data-ph-scale="120"] .pn-screen > .pn-tab-panel{zoom:1.19}
 .ph-phone-root .pn-tab-panel[data-panel="search"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel="search"]{height:100% !important;max-height:100% !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch !important;padding-bottom:24px !important}
 .ph-phone-root .pn-tab-panel[data-panel="search"] [data-role="search-list"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel="search"] [data-role="search-list"]{overflow:visible !important;height:auto !important;padding-bottom:16px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"]{height:100% !important;max-height:100% !important;overflow:hidden !important;padding:6px 12px 5px !important;zoom:1 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"].active{display:flex !important;flex-direction:column !important;justify-content:space-between !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-pn-stitle{font-size:15px !important;margin:0 0 2px !important;padding:0 !important;line-height:1.1 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-date{font-size:10px !important;margin:0 0 4px !important;padding:0 !important;line-height:1.15 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-timeline,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-timeline{gap:1px !important;padding-left:13px !important;flex:1 !important;justify-content:space-between !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-slot{padding:1.5px 0 !important;min-height:0 !important;gap:7px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot::before{top:5px !important;left:-10px !important;width:5px !important;height:5px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-time,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-time{font-size:9.5px !important;width:30px !important;line-height:1.15 !important;padding-top:0 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-title,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-title{font-size:10.8px !important;line-height:1.15 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-who,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-who{font-size:9px !important;line-height:1.15 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-wrap,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-wrap{margin-top:4px !important;padding-top:4px !important;flex-shrink:0 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-title,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-title{font-size:9.5px !important;margin-bottom:2px !important;line-height:1.15 !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-grid,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-grid{row-gap:1px !important;column-gap:8px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-row,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-row{padding:0 !important;line-height:1.15 !important;gap:4px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-date,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-date{font-size:9.5px !important;width:44px !important;min-width:44px !important;flex:0 0 44px !important}
-.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-name,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-name{font-size:10px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"]{height:100% !important;max-height:100% !important;overflow:hidden !important;padding:12px 16px 10px !important;zoom:1 !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"].active{display:flex !important;flex-direction:column !important;justify-content:flex-start !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-pn-stitle{font-size:20px !important;margin:0 0 4px !important;padding:0 !important;line-height:1.2 !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-date{font-size:12px !important;margin:0 0 12px !important;padding:0 !important;line-height:1.25 !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-timeline,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-timeline{gap:9px !important;padding-left:16px !important;flex:1 !important;justify-content:flex-start !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-slot{padding:2px 0 !important;min-height:0 !important;gap:10px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot::before{top:6px !important;left:-13px !important;width:6px !important;height:6px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-time,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-time{font-size:11.5px !important;width:38px !important;line-height:1.25 !important;padding-top:1px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-title,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-title{font-size:13.5px !important;line-height:1.28 !important;margin:0 0 2px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-who,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-who{font-size:11.2px !important;line-height:1.25 !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-wrap,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-wrap{margin-top:auto !important;padding-top:10px !important;flex-shrink:0 !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-title,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-title{font-size:11px !important;margin-bottom:6px !important;line-height:1.2 !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-grid,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-grid{row-gap:4px !important;column-gap:12px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-row,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-row{padding:0 !important;line-height:1.28 !important;gap:6px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-date,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-date{font-size:11px !important;width:52px !important;min-width:52px !important;flex:0 0 52px !important}
+.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-name,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-name{font-size:11.8px !important}
+@media (max-width:560px){
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"]{padding:6px 12px 5px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"].active{justify-content:space-between !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-pn-stitle{font-size:15px !important;margin:0 0 2px !important;line-height:1.1 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-date-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-date{font-size:10px !important;margin:0 0 4px !important;line-height:1.15 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-timeline,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-timeline{gap:1px !important;padding-left:13px !important;justify-content:space-between !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-slot{padding:1.5px 0 !important;gap:7px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-slot::before{top:5px !important;left:-10px !important;width:5px !important;height:5px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-time,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-time{font-size:9.5px !important;width:30px !important;line-height:1.15 !important;padding-top:0 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-title,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-title{font-size:10.8px !important;line-height:1.15 !important;margin:0 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-event-who,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-event-who{font-size:9px !important;line-height:1.15 !important;margin:0 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-wrap,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-wrap{margin-top:4px !important;padding-top:4px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-title,.ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-head,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-title{font-size:9.5px !important;margin-bottom:2px !important;line-height:1.15 !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-grid,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-grid{row-gap:1px !important;column-gap:8px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-row,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-row{line-height:1.15 !important;gap:4px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-date,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-date{font-size:9.5px !important;width:44px !important;min-width:44px !important;flex:0 0 44px !important}
+  .ph-phone-root .pn-tab-panel[data-panel="calendar"] .cal-bday-name,.custom-ph-phone-root .custom-pn-tab-panel[data-panel="calendar"] .custom-cal-bday-name{font-size:10px !important}
+}
 .ph-ult-save-hint{font-size:10px;color:#78716c;text-align:center;padding:3px 8px 2px;background:#0e0e12;border-top:1px solid rgba(255,255,255,0.05);flex-shrink:0}
 .pn-chat-body,.custom-pn-chat-body{min-height:0 !important}
 .ph-toast{word-break:keep-all !important}
@@ -8099,13 +8117,10 @@ if(root.dataset)root.dataset.phPhoneMainBooting='1';
 if(root.dataset)root.dataset.phMainReady='1';
 root.__phMainReady=true;
 window.__phRerollTab=function(t){
-  try{if(t==='msg')randomizeMessagePanelOnOpen(false);}catch(_e){}
-  try{if(t==='call')randomizeCallPanel();}catch(_e){}
-  try{if(t==='memo')randomizeMemoPanel();}catch(_e){}
-  try{if(t==='calendar'){randomizeCalendarPanel();scheduleFitSoon();}}catch(_e){}
-  try{if(t==='search')randomizeSearchPanel();}catch(_e){}
+  // Tab switches keep already-rendered content stable (no flicker/double-swap).
+  // Only status/affection syncs cleanly; users can press the top 🎲 button to reshuffle.
   try{if(t==='status')renderAffectionPanel();}catch(_e){}
-  try{if(t==='smarthome')randomizeSmartHomePanel();}catch(_e){}
+  try{if(t==='calendar')scheduleFitSoon();}catch(_e){}
 };
 window.__phSwitchTab=function(target){
   var t=(target||'').toLowerCase().replace(/['"]/g,'').trim();
@@ -8332,25 +8347,44 @@ function injectPhonePanelFixCss(){
     '.ph-phone-root .pn-tab-panel[data-panel=\"call\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"]{padding:10px 14px 4px !important;}',
     '.ph-phone-root .pn-tab-panel[data-panel=\"call\"] [data-role=\"call-list\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"] [data-role=\"call-list\"]{overflow:visible !important;height:auto !important;max-height:none !important;padding-bottom:0 !important;}',
     '.ph-phone-root .pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"]{overflow:visible !important;height:auto !important;max-height:none !important;padding-bottom:12px !important;}',
-    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"]{height:100% !important;max-height:100% !important;padding:6px 12px 5px !important;overflow:hidden !important;}',
-    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"].active{display:flex !important;flex-direction:column !important;justify-content:space-between !important;}',
-    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"] .custom-pn-stitle{font-size:14.5px !important;margin:0 0 1px !important;padding:0 !important;line-height:1.1 !important;}',
-    '.ph-phone-root .cal-date,.custom-ph-phone-root .cal-date,.custom-ph-phone-root .custom-cal-date{font-size:9.8px !important;color:#9a9a9a !important;margin:0 0 3px !important;letter-spacing:.03em !important;line-height:1.15 !important;}',
-    '.ph-phone-root .cal-timeline,.custom-ph-phone-root .cal-timeline,.custom-ph-phone-root .custom-cal-timeline{display:flex !important;flex-direction:column !important;gap:0px !important;justify-content:space-between !important;flex:1 !important;min-height:0 !important;position:relative !important;padding-left:13px !important;}',
-    '.ph-phone-root .cal-timeline::before,.custom-ph-phone-root .cal-timeline::before,.custom-ph-phone-root .custom-cal-timeline::before{content:\"\" !important;position:absolute !important;left:4px !important;top:4px !important;bottom:4px !important;width:1px !important;background:#1f1f1f !important;}',
-    '.ph-phone-root .cal-slot,.custom-ph-phone-root .cal-slot,.custom-ph-phone-root .custom-cal-slot{display:flex !important;gap:7px !important;padding:1px 0 !important;position:relative !important;align-items:flex-start !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"]{height:100% !important;max-height:100% !important;padding:12px 16px 10px !important;overflow:hidden !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"].active{display:flex !important;flex-direction:column !important;justify-content:flex-start !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"] .custom-pn-stitle{font-size:19px !important;margin:0 0 3px !important;padding:0 !important;line-height:1.18 !important;}',
+    '.ph-phone-root .cal-date,.custom-ph-phone-root .cal-date,.custom-ph-phone-root .custom-cal-date{font-size:12px !important;color:#9a9a9a !important;margin:0 0 10px !important;letter-spacing:.03em !important;line-height:1.25 !important;}',
+    '.ph-phone-root .cal-timeline,.custom-ph-phone-root .cal-timeline,.custom-ph-phone-root .custom-cal-timeline{display:flex !important;flex-direction:column !important;gap:6px !important;justify-content:flex-start !important;flex:1 !important;min-height:0 !important;position:relative !important;padding-left:16px !important;}',
+    '.ph-phone-root .cal-timeline::before,.custom-ph-phone-root .cal-timeline::before,.custom-ph-phone-root .custom-cal-timeline::before{content:\"\" !important;position:absolute !important;left:5px !important;top:6px !important;bottom:6px !important;width:1px !important;background:#1f1f1f !important;}',
+    '.ph-phone-root .cal-slot,.custom-ph-phone-root .cal-slot,.custom-ph-phone-root .custom-cal-slot{display:flex !important;gap:10px !important;padding:2px 0 !important;position:relative !important;align-items:flex-start !important;}',
     '.ph-phone-root .cal-slot > div:last-child,.custom-ph-phone-root .cal-slot > div:last-child,.custom-ph-phone-root .custom-cal-slot > div:last-child{flex:1 !important;min-width:0 !important;}',
-    '.ph-phone-root .cal-slot::before,.custom-ph-phone-root .cal-slot::before,.custom-ph-phone-root .custom-cal-slot::before{content:\"\" !important;position:absolute !important;left:-11px !important;top:5px !important;width:5px !important;height:5px !important;border-radius:50% !important;background:#333 !important;border:1px solid #222 !important;}',
+    '.ph-phone-root .cal-slot::before,.custom-ph-phone-root .cal-slot::before,.custom-ph-phone-root .custom-cal-slot::before{content:\"\" !important;position:absolute !important;left:-13px !important;top:6px !important;width:6px !important;height:6px !important;border-radius:50% !important;background:#333 !important;border:1px solid #222 !important;}',
     '.ph-phone-root .cal-slot.now::before,.custom-ph-phone-root .cal-slot.now::before,.custom-ph-phone-root .custom-cal-slot.custom-now::before{background:#c9a84c !important;box-shadow:0 0 6px #c9a84c66 !important;}',
-    '.ph-phone-root .cal-time,.custom-ph-phone-root .cal-time,.custom-ph-phone-root .custom-cal-time{font-size:9.2px !important;color:#666 !important;width:29px !important;flex-shrink:0 !important;padding-top:0 !important;line-height:1.15 !important;font-family:\"Suit\",\"Noto Sans KR\",sans-serif !important;}',
-    '.ph-phone-root .cal-event-title,.custom-ph-phone-root .cal-event-title,.custom-ph-phone-root .custom-cal-event-title{font-size:10.5px !important;color:#ddd !important;margin:0 !important;line-height:1.15 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}',
-    '.ph-phone-root .cal-event-who,.custom-ph-phone-root .cal-event-who,.custom-ph-phone-root .custom-cal-event-who{font-size:8.8px !important;color:inherit !important;line-height:1.12 !important;margin:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}',
-    '.ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .custom-cal-bday-wrap{margin-top:4px !important;padding-top:4px !important;border-top:1px solid #1a1a1a !important;flex-shrink:0 !important;}',
-    '.ph-phone-root .cal-bday-title,.custom-ph-phone-root .cal-bday-title,.custom-ph-phone-root .custom-cal-bday-title{font-size:9.5px !important;color:#9a9a9a !important;letter-spacing:.06em !important;margin-bottom:2px !important;line-height:1.1 !important;}',
-    '.ph-phone-root .cal-bday-grid,.custom-ph-phone-root .cal-bday-grid,.custom-ph-phone-root .custom-cal-bday-grid{display:grid !important;grid-template-columns:1fr 1fr !important;column-gap:8px !important;row-gap:1px !important;}',
-    '.ph-phone-root .cal-bday-row,.custom-ph-phone-root .cal-bday-row,.custom-ph-phone-root .custom-cal-bday-row{display:flex !important;align-items:center !important;gap:4px !important;padding:0 !important;line-height:1.15 !important;}',
-    '.ph-phone-root .cal-bday-date,.custom-ph-phone-root .cal-bday-date,.custom-ph-phone-root .custom-cal-bday-date{width:42px !important;min-width:42px !important;flex:0 0 42px !important;font-size:9.2px !important;color:#767676 !important;font-family:\"Suit\",\"Noto Sans KR\",sans-serif !important;}',
-    '.ph-phone-root .cal-bday-name,.custom-ph-phone-root .cal-bday-name,.custom-ph-phone-root .custom-cal-bday-name{font-size:9.8px !important;color:#d5d5d5 !important;}',
+    '.ph-phone-root .cal-time,.custom-ph-phone-root .cal-time,.custom-ph-phone-root .custom-cal-time{font-size:11px !important;color:#767676 !important;width:36px !important;flex-shrink:0 !important;padding-top:1px !important;line-height:1.25 !important;font-family:\"Suit\",\"Noto Sans KR\",sans-serif !important;}',
+    '.ph-phone-root .cal-event-title,.custom-ph-phone-root .cal-event-title,.custom-ph-phone-root .custom-cal-event-title{font-size:13px !important;color:#e4e4e4 !important;margin:0 0 2px !important;line-height:1.25 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}',
+    '.ph-phone-root .cal-event-who,.custom-ph-phone-root .cal-event-who,.custom-ph-phone-root .custom-cal-event-who{font-size:11px !important;color:inherit !important;line-height:1.25 !important;margin:0 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}',
+    '.ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .custom-cal-bday-wrap{margin-top:auto !important;padding-top:10px !important;border-top:1px solid #1a1a1a !important;flex-shrink:0 !important;}',
+    '.ph-phone-root .cal-bday-title,.custom-ph-phone-root .cal-bday-title,.custom-ph-phone-root .custom-cal-bday-title{font-size:11px !important;color:#9a9a9a !important;letter-spacing:.08em !important;margin-bottom:6px !important;line-height:1.2 !important;}',
+    '.ph-phone-root .cal-bday-grid,.custom-ph-phone-root .cal-bday-grid,.custom-ph-phone-root .custom-cal-bday-grid{display:grid !important;grid-template-columns:1fr 1fr !important;column-gap:12px !important;row-gap:4px !important;}',
+    '.ph-phone-root .cal-bday-row,.custom-ph-phone-root .cal-bday-row,.custom-ph-phone-root .custom-cal-bday-row{display:flex !important;align-items:center !important;gap:6px !important;padding:0 !important;line-height:1.25 !important;}',
+    '.ph-phone-root .cal-bday-date,.custom-ph-phone-root .cal-bday-date,.custom-ph-phone-root .custom-cal-bday-date{width:50px !important;min-width:50px !important;flex:0 0 50px !important;font-size:10.5px !important;color:#7a7a7a !important;font-family:\"Suit\",\"Noto Sans KR\",sans-serif !important;}',
+    '.ph-phone-root .cal-bday-name,.custom-ph-phone-root .cal-bday-name,.custom-ph-phone-root .custom-cal-bday-name{font-size:11.5px !important;color:#d5d5d5 !important;}',
+    '@media (max-width:560px){' +
+      '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"]{padding:6px 12px 5px !important;}' +
+      '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"].active{justify-content:space-between !important;}' +
+      '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"] .custom-pn-stitle{font-size:14.5px !important;margin:0 0 1px !important;line-height:1.1 !important;}' +
+      '.ph-phone-root .cal-date,.custom-ph-phone-root .cal-date,.custom-ph-phone-root .custom-cal-date{font-size:9.8px !important;margin:0 0 3px !important;line-height:1.15 !important;}' +
+      '.ph-phone-root .cal-timeline,.custom-ph-phone-root .cal-timeline,.custom-ph-phone-root .custom-cal-timeline{gap:0px !important;justify-content:space-between !important;padding-left:13px !important;}' +
+      '.ph-phone-root .cal-timeline::before,.custom-ph-phone-root .cal-timeline::before,.custom-ph-phone-root .custom-cal-timeline::before{left:4px !important;top:4px !important;bottom:4px !important;}' +
+      '.ph-phone-root .cal-slot,.custom-ph-phone-root .cal-slot,.custom-ph-phone-root .custom-cal-slot{gap:7px !important;padding:1px 0 !important;}' +
+      '.ph-phone-root .cal-slot::before,.custom-ph-phone-root .cal-slot::before,.custom-ph-phone-root .custom-cal-slot::before{left:-11px !important;top:5px !important;width:5px !important;height:5px !important;}' +
+      '.ph-phone-root .cal-time,.custom-ph-phone-root .cal-time,.custom-ph-phone-root .custom-cal-time{font-size:9.2px !important;width:29px !important;padding-top:0 !important;line-height:1.15 !important;}' +
+      '.ph-phone-root .cal-event-title,.custom-ph-phone-root .cal-event-title,.custom-ph-phone-root .custom-cal-event-title{font-size:10.5px !important;margin:0 !important;line-height:1.15 !important;}' +
+      '.ph-phone-root .cal-event-who,.custom-ph-phone-root .cal-event-who,.custom-ph-phone-root .custom-cal-event-who{font-size:8.8px !important;line-height:1.12 !important;}' +
+      '.ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .cal-bday-wrap,.custom-ph-phone-root .custom-cal-bday-wrap{margin-top:4px !important;padding-top:4px !important;}' +
+      '.ph-phone-root .cal-bday-title,.custom-ph-phone-root .cal-bday-title,.custom-ph-phone-root .custom-cal-bday-title{font-size:9.5px !important;margin-bottom:2px !important;line-height:1.1 !important;}' +
+      '.ph-phone-root .cal-bday-grid,.custom-ph-phone-root .cal-bday-grid,.custom-ph-phone-root .custom-cal-bday-grid{column-gap:8px !important;row-gap:1px !important;}' +
+      '.ph-phone-root .cal-bday-row,.custom-ph-phone-root .cal-bday-row,.custom-ph-phone-root .custom-cal-bday-row{gap:4px !important;line-height:1.15 !important;}' +
+      '.ph-phone-root .cal-bday-date,.custom-ph-phone-root .cal-bday-date,.custom-ph-phone-root .custom-cal-bday-date{width:42px !important;min-width:42px !important;flex:0 0 42px !important;font-size:9.2px !important;}' +
+      '.ph-phone-root .cal-bday-name,.custom-ph-phone-root .cal-bday-name,.custom-ph-phone-root .custom-cal-bday-name{font-size:9.8px !important;}' +
+    '}',
     '.ph-phone-root .pn-msg-item,.custom-ph-phone-root .pn-msg-item,.custom-ph-phone-root .custom-pn-msg-item{display:flex !important;gap:12px !important;padding:12px 0 !important;border-bottom:1px solid #111 !important;align-items:flex-start !important;cursor:pointer !important;background:transparent !important;}',
     '.ph-phone-root .pn-msg-item:hover,.custom-ph-phone-root .pn-msg-item:hover,.custom-ph-phone-root .custom-pn-msg-item:hover{background:#111 !important;}',
     '.ph-phone-root .pn-msg-ava,.custom-ph-phone-root .pn-msg-ava,.custom-ph-phone-root .custom-pn-msg-ava{width:44px !important;height:44px !important;border-radius:50% !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:14px !important;color:#fff !important;font-weight:500 !important;flex:0 0 44px !important;}',
@@ -11486,13 +11520,9 @@ qa('.pn-tab').forEach(function(btn){
       }
     }
     dbg('tab='+target+' panel='+(panel?'ok':'missing'));
-    if(target==='msg')randomizeMessagePanelOnOpen(false);
-    if(target==='call')randomizeCallPanel();
-    if(target==='memo')randomizeMemoPanel();
-    if(target==='calendar'){randomizeCalendarPanel();scheduleFitSoon();}
-    if(target==='search')randomizeSearchPanel();
+    // Avoid re-randomizing call/search/memo/calendar/smarthome on every tab click (prevents double-swap/flicker).
     if(target==='status')renderAffectionPanel();
-    if(target==='smarthome')randomizeSmartHomePanel();
+    if(target==='calendar')scheduleFitSoon();
     var chat=q('[data-role=active-chat]');
     if(chat)chat.classList.remove('open');
     if(chat)chat.style.display='none';
@@ -12257,6 +12287,7 @@ function randomizeSearchPanel(){
     html+='<div class="pn-search-result"><div class="pn-search-result-title">'+esc(title)+'</div>'+(desc?('<div class="pn-search-result-desc">'+esc(desc)+'</div>'):'')+'</div>';
   });
   setHtml('[data-role=search-list]',html);
+  if(typeof window.__phMountLiveSearch==='function'){ try{ window.__phMountLiveSearch(root); }catch(_se){} }
 }
 function randomizeStatusPanel(){
   renderAffectionPanel();
@@ -14957,21 +14988,11 @@ try{
     }
   });
 
-  // tab hook: calendar single reroll, call patch only
+  // tab hook: keep rendered calendar/call stable on tab switch (zero flicker)
   if(typeof window.__phSwitchTab === 'function' && !window.__phSwitchTab.__phV17Wrapped){
     var origSw = window.__phSwitchTab;
     var wrapSw = function(){
-      var tab = String(arguments[0] || '').toLowerCase();
-      var out = origSw.apply(this, arguments);
-      var root = latestRoot();
-      if(tab === 'calendar'){
-        rerollCalendar(root);
-        setTimeout(function(){ recolorCalendar(root); }, 50);
-        setTimeout(function(){ recolorCalendar(root); }, 180);
-      } else if(tab === 'call'){
-        setTimeout(function(){ patchCall(root, ST.lastName, false); }, 80);
-      }
-      return out;
+      return origSw.apply(this, arguments);
     };
     wrapSw.__phV17Wrapped = 1;
     window.__phSwitchTab = wrapSw;
@@ -16132,7 +16153,7 @@ try{
         var t = active ? String(active.getAttribute('data-panel') || '') : '';
         if(api){
           if(t === 'memo') api.randomizeMemoPanel();
-          else if(t === 'search') { api.randomizeSearchPanel(); setTimeout(function(){ mountLiveSearch(root); }, 60); }
+          else if(t === 'search') { api.randomizeSearchPanel(); mountLiveSearch(root); }
           else if(t === 'call') api.randomizeCallPanel();
           else if(t === 'smarthome') api.randomizeSmartHomePanel();
           else if(t === 'msg') api.randomizeMessagePanelOnOpen(false);
@@ -16550,18 +16571,18 @@ try{
       }
     }, true);
 
-    // Re-apply panel enhancements on tab switch
+    // Re-apply panel enhancements synchronously on tab switch (zero 120ms jump)
     root.querySelectorAll('.pn-tab,.custom-pn-tab').forEach(function(tab){
       tab.addEventListener('click', function(){
         var target = String(tab.getAttribute('data-target') || '');
-        setTimeout(function(){
-          if(target === 'search') mountLiveSearch(root);
-          if(target === 'status') enhanceAffectionPanel(root);
-          if(target === 'memo') enhanceMemoPanel(root);
-        }, 120);
+        if(target === 'search') mountLiveSearch(root);
+        if(target === 'status') enhanceAffectionPanel(root);
+        if(target === 'memo') enhanceMemoPanel(root);
       });
     });
   }
+
+  window.__phMountLiveSearch = mountLiveSearch;
 
   function bootUltimatePhone(){
     var root = getRoot();
@@ -17492,9 +17513,141 @@ if (fridge) {
 
 }
 
-bindSection('packages', packages, '.pkg-item', renderPackages);
-if (laundryItems) bindSection('laundry', machines, '.laundry-machine,.laundry-item', renderLaundry);
+bindSection('packages', packages, '.ph-hh-reroll-only-none', renderPackages);
+if (laundryItems) bindSection('laundry', machines, '.laundry-machine', renderLaundry);
 
+})();
+
+
+/* ════ INTERACTIVE PACKAGES & LAUNDRY MODALS (MATCHING BOT CARD) ════ */
+(function(){
+  if (document.getElementById('ph-web-hh-modal-style')) return;
+  var st = document.createElement('style');
+  st.id = 'ph-web-hh-modal-style';
+  st.textContent =
+    '.pkg-item,.laundry-item{cursor:pointer !important;transition:border-color .2s,background .2s}' +
+    '.pkg-item:hover,.laundry-item:hover{border-color:rgba(201,168,76,.55) !important;background:rgba(201,168,76,.05) !important}' +
+    '#ph-web-modal-bg{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.74);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}' +
+    '#ph-web-modal-bg.open{display:flex}' +
+    '.ph-web-modal{width:100%;max-width:440px;background:#0e0d0b;border:1px solid rgba(201,168,76,.48);border-radius:12px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.75);color:#eae4d7;font-family:"Suit","Noto Sans KR",sans-serif}' +
+    '.ph-web-mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(201,168,76,.2)}' +
+    '.ph-web-mtitle{font-size:15px;font-weight:700;color:#f0d88b;letter-spacing:.3px}' +
+    '.ph-web-mx{background:none;border:1px solid rgba(201,168,76,.3);color:#c9a84c;border-radius:6px;width:28px;height:28px;cursor:pointer;font-size:13px;line-height:1}' +
+    '.ph-web-mx:hover{background:rgba(201,168,76,.14)}' +
+    '.ph-web-mcard{background:#151310;border:1px solid #262118;border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.65;color:#e5dfd2;word-break:keep-all;white-space:pre-line;margin-bottom:10px}' +
+    '.ph-web-mcard:last-child{margin-bottom:0}' +
+    '.ph-web-mbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+    '.ph-web-mbtn{flex:1;min-width:140px;padding:9px 12px;border-radius:7px;border:1px solid rgba(201,168,76,.45);background:rgba(201,168,76,.12);color:#f3dd95;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;word-break:keep-all}' +
+    '.ph-web-mbtn:hover{background:rgba(201,168,76,.22)}';
+  document.head.appendChild(st);
+
+  var FULL_NAME = {
+    '이든':'이든 케이드', '레온':'레온 마르체티', '엔조':'엔조 카르발류',
+    '건우':'한건우', '레이':'하야세 레이', '시현':'권시현',
+    '단테':'단테 벨리니', '에즈라':'에즈라 케이드', '유저':'유저 (직접 수령)'
+  };
+  var PKG_NOTES = [
+    {k:/본디지\s*로프|가죽\s*패들/, who:'레온 마르체티', note:'매끈한 검은 실크 로프와 부드러운 송아지 가죽 패들.\n"도망칠 생각은 하지 마, Min lille. 자국 안 남게 다뤄줄 테니까. — L.M."'},
+    {k:/바디\s*페인트|깃털\s*티클러/, who:'단테 벨리니', note:'체온에 녹는 다크 초콜릿 바디 페인트와 부드러운 깃털.\n"오늘 밤 디저트는 접시 말고 네 위에서 먹을게, mia piccola♡"'},
+    {k:/커플\s*링|워밍\s*젤/, who:'하야세 레이', note:'초슬림 무선 진동 링과 워밍 젤 리필. 폰으로 강도 조절 가능.\n"…데이터 테스트용이야. 일단 오늘 밤 방으로 와."'},
+    {k:/오픈\s*버스트|바디수트/, who:'이든 케이드', note:'가슴선이 아슬아슬하게 트인 블랙 레이스 바디수트.\n"입고 나오면 10초 안에 벗겨버릴지도 모르겠네, 꼬맹이. — E.K."'},
+    {k:/발목\s*커프스|자석\s*잠금/, who:'엔조 카르발류', note:'열쇠 없이 자석 코드로만 풀리는 얇은 실버 발목 커프스.\n"…시야 밖으로 벗어나지 않길 바라서 준비했습니다."'},
+    {k:/마사지\s*캔들|초박형\s*젤/, who:'한건우', note:'따뜻하게 녹는 마사지 오일 캔들과 라지 팩 젤.\n"야, 운동 끝나고 근육 풀어주려고 시킨 거 맞거든?! …진짜야! (아마도) ㅡ건우"'},
+    {k:/폴라로이드\s*필름/, who:'에즈라 케이드', note:'어둠 속에서도 피부 결이 선명하게 찍히는 한정판 필름 10팩.\n"…절대 아무도 못 보게 금고에 넣을 거야. 오늘 밤 몇 장만 찍자."'},
+    {k:/배스\s*밤|실크\s*슬립\s*여분/, who:'권시현', note:'욕조에 풀면 은은한 머스크 향이 퍼지는 배스 밤과 얇은 여분 실크 슬립.\n"아가씨, 오늘 밤은 욕조 물 온도까지 제가 직접 맞춰두겠습니다. ㅎㅎ"'},
+    {k:/가죽\s*초커|리스트\s*커프/, who:'레온 마르체티', note:'부드러운 이태리 송아지 가죽 초커와 실크 리스트 커프.\n"목선과 손목 치수는 내가 정확히 알고 있어, Min lille. 오늘 밤 서재로 와. — L.M."'},
+    {k:/가터벨트|블랙\s*레이스\s*란제리/, who:'이든 케이드', note:'몸선이 비치는 블랙 레이스 란제리와 가터벨트 세트.\n"꼬맹이, 방에 아무도 없을 때 입어봐. 제일 먼저 확인하는 건 나야. — E.K."'},
+    {k:/웨어러블\s*바이브|원격\s*조종/, who:'하야세 레이 (익명)', note:'초소형 무음 원격 바이브레이터.\n짧은 메모: "블루투스 페어링은 내가 끝내뒀어. 오늘 저녁 식탁에서 울리지 않게 조심해."'},
+    {k:/발열\s*마사지|러브젤/, who:'단테 벨리니', note:'피부에 닿으면 은근하게 열이 오르는 마사지 오일과 실리콘 젤.\n"손끝이 닿을 때마다 열이 오를 거야, mia piccola♡"'},
+    {k:/크로치리스|새틴\s*슬립/, who:'권시현', note:'크로치리스 새틴 슬립과 부드러운 레이스 안대.\n"아가씨, 밤늦게 침실에 두고 가겠습니다. ㅎㅎ"'},
+    {k:/특대\s*사이즈/, who:'한건우', note:'초박형 특대 사이즈 대용량 팩 위의 포스트잇:\n"야!! 이거 현관에 두고 갈 줄 몰랐어!! 그냥 못 본 척 해줘!! ㅡ건우"'},
+    {k:/왁스\s*플레이|저온\s*왁스/, who:'레온 마르체티', note:'저온 왁스 캔들과 검은 실크 넥타이.\n"뜨겁지 않아. 딱 네가 숨을 삼킬 정도만. — L.M."'},
+    {k:/닙플\s*클립|페로몬\s*바디/, who:'에즈라 케이드', note:'실버 닙플 클립과 페로몬 바디 오일.\n"…캔버스 앞에서만 잠깐 해줘. 아틀리에 문 잠글게. — 에즈라"'},
+    {k:/까르띠에/, who:'이든 케이드', note:'작은 레드 박스 안에 얇은 발목 체인.\n"다른 놈들 눈에 안 띄는 곳에 채워두는 게 제일 좋지, 꼬맹이."'},
+    {k:/운동화|nike|나이키/i, who:'한건우', note:'여성 사이즈 운동화 상자 안 포스트잇:\n"사이즈 잘못 시킨 건데 반품 귀찮으니까 그냥 네가 신어!! ㅡ건우"'},
+    {k:/원두|예가체프|커피/, who:'하야세 레이', note:'밀봉된 에티오피아 예가체프 원두 봉투 위 경고 스티커:\n"레이 전용. 건우가 열면 와이파이 차단."'},
+    {k:/카모마일|티|차/, who:'권시현', note:'정갈하게 포장된 웰니스 패키지:\n"아가씨, 환절기 컨디션 관리용으로 준비했습니다. ㅎㅎ"'},
+    {k:/올리브|이탈리아|트러플|티라미수/, who:'단테 벨리니', note:'이탈리아 직배송 고급 식재료 상자.\n"오늘 저녁 서프라이즈 재료야, piccola♡ 기대해."'}
+  ];
+  var LAUNDRY_FINDS = [
+    {id:'enzo_chain_key', k:/발목\s*체인|엔조\s*블랙\s*타월/, item:'🔑 은색 발목 체인 자석 열쇠', owner:'엔조 카르발류', react:'엔조: "…그 열쇠를 찾으셨군요. 다시 잠가드릴까요, 아니면 직접 쥐고 계시겠습니까."'},
+    {id:'sihyun_room_key', k:/시스루\s*슬립|실크\s*안대/, item:'🗝️ 침실 문 여분 마스터키', owner:'권시현', react:'시현: "아가씨, 그 열쇠를 찾으셨네요. ㅎㅎ 어젯밤 안대 매듭 풀다가 떨어뜨렸나 봅니다."'},
+    {id:'leon_cufflink', k:/수상한\s*속옷|젖은\s*얼룩/, item:'🖤 떨어진 검은 커프스 링크 한 짝 (L.M.)', owner:'레온 마르체티', react:'레온: "…내 커프스가 거기 섞여 들어갔군, Min lille. 어젯밤 서재에서 떨어진 모양이야."'},
+    {id:'eden_card', k:/이든\s*드레스\s*셔츠|단추\s*간격|이든의\s*와이셔츠/, item:'💳 53F 이든의 방 VIP 카드키', owner:'이든 케이드', react:'이든: "내 방 카드키를 세탁실에서 주웠다고? …그냥 네가 갖고 있어, 꼬맹이."'},
+    {id:'leon_cellar', k:/블랙\s*레이스\s*팬티|바롤로|톰\s*포드/, item:'🍷 53F 와인 셀러 황동 열쇠', owner:'레온 마르체티', react:'레온: "…셀러 열쇠가 거기 떨어져 있었군, Min lille. 오늘 밤도 같은 와인 한 병 따둘게."'},
+    {id:'dante_recipe', k:/단테\s*블랙\s*앞치마|발열\s*마사지/, item:'📝 손글씨 비밀 레시피 & 야식 메모', owner:'단테 벨리니', react:'단테: "내 비밀 레시피를 봐버렸네, mia piccola♡ 대신 오늘 밤 야식은 네가 원하는 걸로 해줄게."'},
+    {id:'rei_usb', k:/손목을\s*묶|넥타이\s*중간/, item:'💾 방수 암호화 미니 USB 칩', owner:'하야세 레이', react:'레이: "…방수 모델이라 다행이야. 어젯밤 일 기록은 안 들어있으니까 안심해."'},
+    {id:'ezra_sketch', k:/오버핏\s*셔츠|헤어핀/, item:'🖼️ 찢어진 스케치북 페이지 (유저 뒷모습 크로키)', owner:'에즈라 케이드', react:'에즈라: "…그건 버리려던 건데. 주머니에 접어둔 걸 깜빡했어."'},
+    {id:'gunwoo_key', k:/트레이닝\s*팬츠|체육실/, item:'🔑 ROUND ONE 사물함 번호키', owner:'한건우', react:'건우: "으악!! 나 이거 잃어버린 줄 알고 식은땀 났는데!! 고마워!!"'},
+    {id:'leon_receipt_pen', k:/성인용품\s*영수증/, item:'🖋️ 은장 만년필 캡 (L.M. 각인)', owner:'레온 마르체티', react:'레온: "…영수증만 본 줄 알았더니 펜 캡까지 챙겨뒀군, Min lille. 궁금한 게 있으면 직접 물어봐."'},
+    {id:'pouch_mag_key', k:/성인용품\s*전용\s*보관/, item:'🔐 소형 자석 잠금 파우치 열쇠', owner:'단테 벨리니', react:'단테: "어머, 그 열쇠를 찾았네? piccola♡ 주방 서랍이랑 헷갈리지 말라고 따로 달아둔 건데."'},
+    {id:'dante_label_pen', k:/성인용품\s*관리용/, item:'🏷️ 이탈리아제 방수 라벨 마커', owner:'단테 벨리니', react:'단테: "Bene! 건우가 자꾸 주방 행주랑 섞어놔서 꼭 필요한 거였어. 고마워, piccola♡"'}
+  ];
+
+  function escH(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function openWebModal(title, bodyHtml, onBind){
+    var bg = document.getElementById('ph-web-modal-bg');
+    if(!bg){
+      bg = document.createElement('div');
+      bg.id = 'ph-web-modal-bg';
+      bg.innerHTML = '<div class="ph-web-modal"><div class="ph-web-mhead"><div class="ph-web-mtitle" id="ph-web-mtitle"></div><button type="button" class="ph-web-mx" id="ph-web-mx">✕</button></div><div id="ph-web-mbody"></div></div>';
+      document.body.appendChild(bg);
+      bg.addEventListener('click', function(e){
+        if(e.target === bg || (e.target && e.target.id === 'ph-web-mx')) bg.classList.remove('open');
+      });
+    }
+    document.getElementById('ph-web-mtitle').textContent = title;
+    var body = document.getElementById('ph-web-mbody');
+    body.innerHTML = bodyHtml;
+    bg.classList.add('open');
+    if(typeof onBind === 'function') onBind(body, bg);
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!(t instanceof Element)) return;
+    var pkg = t.closest('.pkg-item');
+    if(pkg && !t.closest('.ph-hh-reroll')){
+      var nameEl = pkg.querySelector('.pkg-name');
+      var recEl = pkg.querySelector('.pkg-from');
+      var title = nameEl ? nameEl.textContent.trim() : pkg.textContent.trim();
+      var rec = recEl ? recEl.textContent.replace(/[?…]+/g, '').trim() : '';
+      var who, note;
+      if(title.indexOf('—') >= 0){
+        var parts = title.split('—');
+        who = FULL_NAME[rec] || (rec && !/불명|미상/.test(rec) ? rec : '발신자 비공개');
+        note = '품목: ' + parts[0].trim() + '\n동봉 메모: ' + parts.slice(1).join('—').trim();
+      } else {
+        var hit = PKG_NOTES.filter(function(p){ return p.k.test(title); })[0];
+        who = hit ? hit.who : (FULL_NAME[rec] || '펜트하우스 컨시어지');
+        note = hit ? hit.note : '상자를 열어보니 깔끔한 포장지 아래에 짧은 감사 카드가 들어 있었습니다.';
+      }
+      openWebModal('📦 택배 상자 확인', '<div class="ph-web-mcard"><b style="color:#f0d88b">관련 인물: ' + escH(who) + '</b>\n' + escH(note) + '</div>');
+      return;
+    }
+    var lnd = t.closest('.laundry-item');
+    if(lnd && !t.closest('.ph-hh-reroll')){
+      var txt = lnd.textContent.trim();
+      var found = LAUNDRY_FINDS.filter(function(f){ return f.k.test(txt); })[0] || null;
+      if(!found){
+        openWebModal('🧺 세탁물 확인', '<div class="ph-web-mcard">' + escH(txt) + '</div><div class="ph-web-mcard" style="font-size:12px;color:#9a9285">세탁물을 살펴보았지만 따로 떨어진 분실물은 보이지 않습니다.</div>');
+        return;
+      }
+      var html = '<div class="ph-web-mcard">세탁물 곁을 살피다 연관된 물건 <b style="color:#f0d88b">' + escH(found.item) + '</b>을(를) 발견했습니다!</div>' +
+        '<div class="ph-web-mbtns">' +
+          '<button type="button" class="ph-web-mbtn" id="ph-web-lnd-keep">👜 내 주머니에 몰래 보관</button>' +
+          '<button type="button" class="ph-web-mbtn" id="ph-web-lnd-ret">🤝 ' + escH(found.owner) + '에게 돌려주기</button>' +
+        '</div><div id="ph-web-lnd-out" style="margin-top:10px"></div>';
+      openWebModal('🧺 세탁실 연관 분실물 발견', html, function(body){
+        body.querySelector('#ph-web-lnd-keep').addEventListener('click', function(){
+          body.querySelector('#ph-web-lnd-out').innerHTML = '<div class="ph-web-mcard" style="color:#f3dd95">👜 주머니에 몰래 챙겨두었습니다.</div>';
+        });
+        body.querySelector('#ph-web-lnd-ret').addEventListener('click', function(){
+          body.querySelector('#ph-web-lnd-out').innerHTML = '<div class="ph-web-mcard" style="color:#f4e3b2">' + escH(found.react) + '</div>';
+        });
+      });
+    }
+  });
 })();
 
 /* ════ NYC CITY LIGHTS (Option B: 창문 반짝임) ════ */
