@@ -8046,13 +8046,13 @@ pre.ph-debug{margin:6px auto 0;max-width:375px;width:100%;padding:6px 8px;border
     </div>
   </div>
   <div class="pn-tabbar">
-    <button class="pn-tab active" data-target="msg" onclick="(window.__phSwitchTab||function(){})('msg')"><span class="pn-tab-icon">💬</span>메시지</button>
-    <button class="pn-tab" data-target="call" onclick="(window.__phSwitchTab||function(){})('call')"><span class="pn-tab-icon">📞</span>통화</button>
-    <button class="pn-tab" data-target="memo" onclick="(window.__phSwitchTab||function(){})('memo')"><span class="pn-tab-icon">📝</span>메모</button>
-    <button class="pn-tab" data-target="status" onclick="(window.__phSwitchTab||function(){})('status')"><span class="pn-tab-icon">💗</span>상태</button>
-    <button class="pn-tab" data-target="smarthome" onclick="(window.__phSwitchTab||function(){})('smarthome')"><span class="pn-tab-icon">🏠</span>홈</button>
-    <button class="pn-tab" data-target="calendar" onclick="(window.__phSwitchTab||function(){})('calendar')"><span class="pn-tab-icon">📅</span>일정</button>
-    <button class="pn-tab" data-target="search" onclick="(window.__phSwitchTab||function(){})('search')"><span class="pn-tab-icon">🔎</span>검색</button>
+    <button type="button" class="pn-tab active" data-target="msg" onclick="(window.__phSwitchTab||function(){})('msg')"><span class="pn-tab-icon">💬</span>메시지</button>
+    <button type="button" class="pn-tab" data-target="call" onclick="(window.__phSwitchTab||function(){})('call')"><span class="pn-tab-icon">📞</span>통화</button>
+    <button type="button" class="pn-tab" data-target="memo" onclick="(window.__phSwitchTab||function(){})('memo')"><span class="pn-tab-icon">📝</span>메모</button>
+    <button type="button" class="pn-tab" data-target="status" onclick="(window.__phSwitchTab||function(){})('status')"><span class="pn-tab-icon">💗</span>상태</button>
+    <button type="button" class="pn-tab" data-target="smarthome" onclick="(window.__phSwitchTab||function(){})('smarthome')"><span class="pn-tab-icon">🏠</span>홈</button>
+    <button type="button" class="pn-tab" data-target="calendar" onclick="(window.__phSwitchTab||function(){})('calendar')"><span class="pn-tab-icon">📅</span>일정</button>
+    <button type="button" class="pn-tab" data-target="search" onclick="(window.__phSwitchTab||function(){})('search')"><span class="pn-tab-icon">🔎</span>검색</button>
   </div>
 </div>
 <div class="call-toast" data-role="call-toast">
@@ -8105,7 +8105,7 @@ window.__phRerollTab=function(t){
   try{if(t==='calendar'){randomizeCalendarPanel();scheduleFitSoon();}}catch(_e){}
   try{if(t==='search')randomizeSearchPanel();}catch(_e){}
   try{if(t==='status')renderAffectionPanel();}catch(_e){}
-  try{if(t==='smarthome')rerollAiPanelsOnDemand();}catch(_e){}
+  try{if(t==='smarthome')randomizeSmartHomePanel();}catch(_e){}
 };
 window.__phSwitchTab=function(target){
   var t=(target||'').toLowerCase().replace(/['"]/g,'').trim();
@@ -8328,8 +8328,10 @@ function injectPhonePanelFixCss(){
     '.ph-phone-root .sh-room-tabs,.custom-ph-phone-root .custom-sh-room-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;flex-shrink:0 !important;}',
     '.ph-phone-root .sh-room-tab,.custom-ph-phone-root .custom-sh-room-tab{font-size:11px;padding:4px 10px;border:1px solid #222;background:transparent;color:#666;cursor:pointer;font-family:\"Suit\",\"Noto Sans KR\",sans-serif;transition:all .2s;}',
     '.ph-phone-root .sh-room-tab.active,.custom-ph-phone-root .custom-sh-room-tab.active{border-color:#c9a84c;color:#c9a84c;}',
-    '.ph-phone-root .pn-tab-panel[data-panel=\"search\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"search\"],.ph-phone-root .pn-tab-panel[data-panel=\"memo\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"memo\"],.ph-phone-root .pn-tab-panel[data-panel=\"call\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"],.ph-phone-root .pn-tab-panel[data-panel=\"status\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"status\"]{height:100% !important;max-height:100% !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch !important;padding:10px 14px 24px !important;touch-action:pan-y !important;}',
-    '.ph-phone-root .pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"]{overflow:visible !important;height:auto !important;max-height:none !important;padding-bottom:16px !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"search\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"search\"],.ph-phone-root .pn-tab-panel[data-panel=\"memo\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"memo\"],.ph-phone-root .pn-tab-panel[data-panel=\"call\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"],.ph-phone-root .pn-tab-panel[data-panel=\"status\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"status\"]{height:100% !important;max-height:100% !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch !important;padding:10px 14px 12px !important;touch-action:pan-y !important;scrollbar-width:none !important;-ms-overflow-style:none !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"call\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"]{padding:10px 14px 4px !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"call\"] [data-role=\"call-list\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"call\"] [data-role=\"call-list\"]{overflow:visible !important;height:auto !important;max-height:none !important;padding-bottom:0 !important;}',
+    '.ph-phone-root .pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"memo\"] [data-role=\"memo-list\"]{overflow:visible !important;height:auto !important;max-height:none !important;padding-bottom:12px !important;}',
     '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"],.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"]{height:100% !important;max-height:100% !important;padding:6px 12px 5px !important;overflow:hidden !important;}',
     '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"].active,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"].active{display:flex !important;flex-direction:column !important;justify-content:space-between !important;}',
     '.ph-phone-root .pn-tab-panel[data-panel=\"calendar\"] .pn-stitle,.custom-ph-phone-root .custom-pn-tab-panel[data-panel=\"calendar\"] .custom-pn-stitle{font-size:14.5px !important;margin:0 0 1px !important;padding:0 !important;line-height:1.1 !important;}',
@@ -10255,7 +10257,7 @@ function wrapGenerateLike(fn,name){
 var PHONE_AI_DISABLE_RAW=false;
 var PHONE_AI_DISABLE_QUIET=false;
 var PHONE_AI_DISABLE_CTX=false;
-var PHONE_AI_DISABLE_CTX_NORMAL=false;
+var PHONE_AI_DISABLE_CTX_NORMAL=true;
 var PHONE_AI_CTX_MAX_INDEX=0;
 var PHONE_AI_FAIL_FAST=false;
 function phoneAiFailToast(){
@@ -10279,46 +10281,24 @@ function resolveGenerateCandidates(){
             pushGenerateProvider(list,'ctx.generateRaw#'+idx,async function(promptText){
               var p=String(promptText||'').trim();
               if(!p)return '';
-              var out='';
+              var sys='You are roleplaying a realistic Korean smartphone text message reply inside THE PENTHOUSE. Read ONLY the smartphone chat history and latest user message below, ignore unrelated main-story narration, and reply directly and naturally to what the user just texted in 1-2 short Korean sentences. Output ONLY the message text itself (no speaker prefix, no quotes, no narration, no HTML/XML tags).';
               try{
-                out=await c.generateRaw({prompt:p,should_stream:false,stream:false,quiet:true});
+                var out=await c.generateRaw({prompt:p,systemPrompt:sys,quietToLoud:false});
                 if(String(aiOutToText(out)||'').trim())return out;
               }catch(_b0){}
-              try{
-                out=await c.generateRaw({user_input:p,should_stream:false});
-                if(String(aiOutToText(out)||'').trim())return out;
-              }catch(_b1){}
-              try{
-                out=await c.generateRaw({quietPrompt:p});
-                if(String(aiOutToText(out)||'').trim())return out;
-              }catch(_b2){}
-              out=await c.generateRaw(p);
-              return out;
+              return '';
             });
           }
           if(!PHONE_AI_DISABLE_QUIET && typeof c.generateQuietPrompt==='function'){
             pushGenerateProvider(list,'ctx.generateQuietPrompt#'+idx,async function(promptText){
               var p=String(promptText||'').trim();
               if(!p)return '';
-              var out='';
+              // Always pass object with quietToLoud:false — never raw string (raw string breaks ST 1.12+ and leaks to main chat)
               try{
-                out=await c.generateQuietPrompt(p);
+                var out=await c.generateQuietPrompt({quietPrompt:p,quietToLoud:false});
                 if(String(aiOutToText(out)||'').trim())return out;
               }catch(_a0){}
-              try{
-                out=await c.generateQuietPrompt({quietPrompt:p});
-                if(String(aiOutToText(out)||'').trim())return out;
-              }catch(_a1){}
-              try{
-                out=await c.generateQuietPrompt({prompt:p});
-                if(String(aiOutToText(out)||'').trim())return out;
-              }catch(_a2){}
-              try{
-                out=await c.generateQuietPrompt({user_input:p,should_stream:false});
-                if(String(aiOutToText(out)||'').trim())return out;
-              }catch(_a3){}
-              out=await c.generateQuietPrompt(p,false,true);
-              return out;
+              return '';
             });
           }
           if(!PHONE_AI_DISABLE_CTX_NORMAL && typeof c.generate==='function'){
@@ -10367,7 +10347,7 @@ async function callGenerateOnce(prompt,timeoutMs){
     try{ console.warn('[PH PHONE] generate unavailable'); }catch(e){}
     return '';
   }
-  var t=Math.max(4000,Math.min(timeoutMs||LIVE_PROMPT_TIMEOUT_MS||30000,13000));
+  var t=Math.max(4000,Math.min(timeoutMs||LIVE_PROMPT_TIMEOUT_MS||30000,28000));
   var lastErr='';
   var now2=Date.now();
   var ordered=active.slice().sort(function(a,b){
@@ -10427,7 +10407,7 @@ var LIVE_PROMPT_BUSY=false;
 var LIVE_PROMPT_FAIL_STREAK=0;
 var LIVE_PROMPT_LAST_TS=0;
 var LIVE_PROMPT_MIN_INTERVAL_MS=1600;
-var LIVE_PROMPT_TIMEOUT_MS=16000;
+var LIVE_PROMPT_TIMEOUT_MS=26000;
 var PHONE_AI_BACKOFF_UNTIL=0;
 var PHONE_AI_PREFERRED_MODE='';
 var PHONE_AI_PROVIDER_DISABLE_UNTIL={};
@@ -10624,13 +10604,10 @@ async function liveGenerateReply(threadName,from,userText,isGroup,fallbackText){
     'Recent Chat History:\n'+history+'\n\n'+
     'Latest message from '+getUserDisplayName()+': '+String(userText||'')+'\n\n'+
     from+': ';
-  for(var attempt=0;attempt<2;attempt++){
+  for(var attempt=0;attempt<1;attempt++){
     var prompt=basePrompt;
-    if(attempt>0){
-      prompt+='\n[RETRY] Output ONLY one natural Korean text message directly answering "'+String(userText||'').slice(0,40)+'". No tags, no comments, no system text.\n'+from+': ';
-    }
     try{
-      var out=await callGenerateOnce(prompt,12000);
+      var out=await callGenerateOnce(prompt,26000);
       var line=cleanAiReplyLine(aiOutToText(out),from);
       if(!line || line.length<2)continue;
       if(looksBrokenAiPayload(line))continue;
@@ -10855,15 +10832,10 @@ async function generateGroupRepliesAI(threadName,userText,excludeSender){
   if(!txt)return [];
   var desired=(/[?？]$/.test(txt)||txt.length>10)?3:2;
   var bestRows=[];
-  for(var attempt=0;attempt<2;attempt++){
+  for(var attempt=0;attempt<1;attempt++){
     var prompt=buildGroupPromptAI(threadName,txt,excludeSender||'',desired);
-    if(attempt>0){
-      prompt+=(IS_KO
-        ? '\n[RETRY RULE] 직전 출력은 유효하지 않았습니다. 반드시 "이름: 대사" 형식의 짧은 단톡 대사만 출력하세요.\n'
-        : '\n[RETRY RULE] Previous output was invalid. Output short group-chat lines only in "Name: message" format.\n');
-    }
     try{
-      var out=await callGenerateOnce(prompt,Math.max(7000,LIVE_PROMPT_TIMEOUT_MS||9000));
+      var out=await callGenerateOnce(prompt,Math.max(12000,LIVE_PROMPT_TIMEOUT_MS||26000));
       var cleaned=cleanAiResponseBlock(out,'');
       var rows=parseGroupAiLines(cleaned,excludeSender||'');
       if(!rows.length && cleaned){
@@ -11316,7 +11288,8 @@ function pickCallDialogue(name){
 
 var __callDecline=q('[data-role=call-decline]');
 if(__callDecline){
-__callDecline.addEventListener('click',function(){
+__callDecline.addEventListener('click',function(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
   var ov=q('[data-role=calling-overlay]');
   if(!ov)return;
   var name=ov.callName||'상대방';
@@ -11327,7 +11300,8 @@ __callDecline.addEventListener('click',function(){
 }
 var __callAccept=q('[data-role=call-accept]');
 if(__callAccept){
-__callAccept.addEventListener('click',function(){
+__callAccept.addEventListener('click',function(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
   var ov=q('[data-role=calling-overlay]');
   if(!ov)return;
   var name=ov.callName||'상대방';
@@ -11338,7 +11312,8 @@ __callAccept.addEventListener('click',function(){
 }
 var __ctClose=q('[data-role=ct-close]');
 if(__ctClose){
-__ctClose.addEventListener('click',function(){
+__ctClose.addEventListener('click',function(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
   var ct=q('[data-role=call-toast]');
   if(ct){
     ct.classList.remove('show');
@@ -11517,7 +11492,7 @@ qa('.pn-tab').forEach(function(btn){
     if(target==='calendar'){randomizeCalendarPanel();scheduleFitSoon();}
     if(target==='search')randomizeSearchPanel();
     if(target==='status')renderAffectionPanel();
-    if(target==='smarthome')rerollAiPanelsOnDemand();
+    if(target==='smarthome')randomizeSmartHomePanel();
     var chat=q('[data-role=active-chat]');
     if(chat)chat.classList.remove('open');
     if(chat)chat.style.display='none';
@@ -11596,7 +11571,7 @@ function renderRoom(room){
         slider.setAttribute('data-sh-idx',String(idx));
       }
     }else{
-      card.innerHTML='<div class=\"sh-card-top custom-sh-card-top\" style=\"display:flex;align-items:center;justify-content:space-between;margin-bottom:10px\"><span class=\"sh-card-label custom-sh-card-label\" style=\"font-size:14px;color:#c7c7c7;font-weight:600\">'+it.icon+' '+esc(it.label)+'</span><button class=\"sh-toggle custom-sh-toggle'+(it.on?' on':'')+'\"></button></div>'+desc;
+      card.innerHTML='<div class=\"sh-card-top custom-sh-card-top\" style=\"display:flex;align-items:center;justify-content:space-between;margin-bottom:10px\"><span class=\"sh-card-label custom-sh-card-label\" style=\"font-size:14px;color:#c7c7c7;font-weight:600\">'+it.icon+' '+esc(it.label)+'</span><button type=\"button\" class=\"sh-toggle custom-sh-toggle'+(it.on?' on':'')+'\"></button></div>'+desc;
       var toggle=sq(card,'.sh-toggle');
       if(toggle){
         toggle.setAttribute('data-sh-room',activeRoom);
@@ -12310,7 +12285,7 @@ function randomizeCallPanel(){
   bindCallListEvents();
   if(PANEL_AI_REWRITE_ENABLED)setTimeout(function(){ enhanceCallPanelWithAI(); },30);
 }
-var PANEL_AI_REWRITE_ENABLED=true;
+var PANEL_AI_REWRITE_ENABLED=false;
 var PANEL_AI_GEN_STATE={
   memoBusy:false,
   calendarBusy:false,
@@ -12658,7 +12633,7 @@ window.__phCoreApi={
     __PH_AFF_DELTAS={};
     renderAffectionPanel();
   },
-  setForceStatic:function(v){PHONE_FORCE_STATIC_REPLY=!!v; PANEL_AI_REWRITE_ENABLED=!v;},
+  setForceStatic:function(v){PHONE_FORCE_STATIC_REPLY=!!v; PANEL_AI_REWRITE_ENABLED=false;},
   isForceStatic:function(){return !!PHONE_FORCE_STATIC_REPLY;},
   getUserName:function(){
     var el=document.querySelector('script[data-role="ph-user-name"]');
@@ -12987,11 +12962,7 @@ root.__phPhoneMainBooting=false;
       return out;
     }
     function liteResolveGenerateFn(){
-      try{ if(typeof generate==='function')return generate; }catch(e){}
-      try{ if(typeof globalThis!=='undefined' && typeof globalThis.generate==='function')return globalThis.generate; }catch(e){}
-      try{ if(typeof window!=='undefined' && typeof window.generate==='function')return window.generate; }catch(e){}
-      try{ if(typeof window!=='undefined' && window.parent && typeof window.parent.generate==='function')return window.parent.generate.bind(window.parent); }catch(e){}
-      try{ if(typeof window!=='undefined' && window.top && typeof window.top.generate==='function')return window.top.generate.bind(window.top); }catch(e){}
+      // Never call main-chat generate() from inside the phone UI (it would trigger unwanted RP replies)
       return null;
     }
     async function tryLiteGenerate(name,txt){
@@ -13228,10 +13199,13 @@ try{
   st.id=STYLE_ID;
   st.textContent=
     '[data-role="memo-list"]::-webkit-scrollbar,'+
+    '[data-role="call-list"]::-webkit-scrollbar,'+
     '[data-role="search-list"]::-webkit-scrollbar,'+
     '[data-role="msg-list"]::-webkit-scrollbar,'+
     '[data-role="chat-body"]::-webkit-scrollbar,'+
     '[data-panel="memo"]::-webkit-scrollbar,'+
+    '[data-panel="call"]::-webkit-scrollbar,'+
+    '[data-panel="status"]::-webkit-scrollbar,'+
     '[data-panel="search"]::-webkit-scrollbar,'+
     '[data-panel="calendar"]::-webkit-scrollbar,'+
     '.pn-screen::-webkit-scrollbar,'+
@@ -13933,11 +13907,11 @@ try{
     var l=root.querySelector('[data-role="call-list"]');
     if(l){
       l.style.display='block';
-      l.style.overflowY='auto';
+      l.style.overflowY='visible';
       l.style.overflowX='hidden';
-      l.style.webkitOverflowScrolling='touch';
-      l.style.touchAction='pan-y';
-      l.style.maxHeight='calc(100dvh - 260px)';
+      l.style.maxHeight='none';
+      l.style.height='auto';
+      l.style.paddingBottom='0px';
     }
   }
   function bindRow(row){
