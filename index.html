@@ -8117,13 +8117,19 @@ if(root.dataset)root.dataset.phPhoneMainBooting='1';
 if(root.dataset)root.dataset.phMainReady='1';
 root.__phMainReady=true;
 window.__phRerollTab=function(t){
-  // Tab switches keep already-rendered content stable (no flicker/double-swap).
-  // Only status/affection syncs cleanly; users can press the top 🎲 button to reshuffle.
+  // Refresh every menu tab ONCE synchronously BEFORE showing it (except calendar which stays fixed).
+  try{if(t==='msg')randomizeMessagePanelOnOpen(false);}catch(_e){}
+  try{if(t==='call')randomizeCallPanel();}catch(_e){}
+  try{if(t==='memo'){randomizeMemoPanel(); if(typeof window.__phEnhanceMemo==='function')window.__phEnhanceMemo(root);}}catch(_e){}
+  try{if(t==='search')randomizeSearchPanel();}catch(_e){}
   try{if(t==='status')renderAffectionPanel();}catch(_e){}
+  try{if(t==='smarthome')randomizeSmartHomePanel();}catch(_e){}
   try{if(t==='calendar')scheduleFitSoon();}catch(_e){}
 };
 window.__phSwitchTab=function(target){
   var t=(target||'').toLowerCase().replace(/['"]/g,'').trim();
+  // Prepare fresh panel content FIRST while panel is still hidden -> zero flicker / zero double-swap!
+  window.__phRerollTab(t);
   var allTabs=Array.prototype.slice.call(root.querySelectorAll('.pn-tab,.custom-pn-tab'));
   var allPanels=Array.prototype.slice.call(root.querySelectorAll('.pn-tab-panel,.custom-pn-tab-panel'));
   allTabs.forEach(function(b){b.classList.remove('active','custom-active');});
@@ -8133,7 +8139,7 @@ window.__phSwitchTab=function(target){
   var panel=root.querySelector('.pn-tab-panel[data-panel="'+t+'"]')||root.querySelector('.pn-tab-panel[data-target="'+t+'"]')||root.querySelector('.custom-pn-tab-panel[data-panel="'+t+'"]');
   if(!panel&& activeBtn){var idx=allTabs.indexOf(activeBtn);if(idx>=0&& allPanels[idx])panel=allPanels[idx];}
   if(panel){panel.classList.add('active','custom-active');panel.style.display='';}
-  window.__phRerollTab(t);
+  if(t==='status' && typeof window.__phEnhanceAff==='function'){try{window.__phEnhanceAff(root);}catch(_ae){}}
 };
 function restoreCustomClassAliases(scope){
   if(!scope||!scope.querySelectorAll)return;
@@ -15392,10 +15398,10 @@ try{
       return;
     }
     state.lastOpenAt = now;
+    // Refresh calendar cleanly & synchronously on every tab click (zero delay/flicker)
     renderSchedule(root, true);
-    setTimeout(function(){ recolorOnly(root); }, 60);
-    setTimeout(function(){ recolorOnly(root); }, 140);
-    setTimeout(function(){ showCalendarPanel(root); }, 150);
+    recolorOnly(root);
+    showCalendarPanel(root);
   }
 
   function installObservers(root){
@@ -15621,21 +15627,34 @@ try{
   var DANTE_PAIRINGS = {
     hungry: [
       {dish:'트러플 크림 리조또 + 화이트 와인', line:'"배고픈 건 절대 참지 마, piccola. 12분이면 첫 접시 나가."'},
-      {dish:'봉골레 파스타 + 레몬 소르베', line:'"마늘 향 올라오면 바로 내려와. 식기 전에 먹어야 해♡"'}
+      {dish:'봉골레 파스타 + 레몬 소르베', line:'"마늘 향 올라오면 바로 내려와. 식기 전에 먹어야 해♡"'},
+      {dish:'미디엄 레어 채끝 스테이크 + 끼안티 클라시코', line:'"제대로 든든하게 먹여줄게. 포크만 들고 기다려, mia piccola."'},
+      {dish:'포르치니 버섯 뇨끼 + 스파클링 워터', line:'"부드러운 뇨끼 위에 파르미지아노 듬뿍 갈아줄게♡"'},
+      {dish:'트러플 오일 카치오 에 페페 + 프로세코', line:'"간단하지만 제일 맛있는 밤 메뉴야. 주방 아일랜드로 와."'}
     ],
     tired: [
       {dish:'따뜻한 토스카나 야채 수프 + 카모마일 티', line:'"오늘 고생 많았지, mia piccola. 속 편한 걸로 준비했어."'},
-      {dish:'허니 리코타 토스트 + 디카페인 라떼', line:'"잠들기 전에 따뜻하게 한 입만 먹고 쉬어."'}
+      {dish:'허니 리코타 토스트 + 디카페인 라떼', line:'"잠들기 전에 따뜻하게 한 입만 먹고 쉬어."'},
+      {dish:'구운 단호박 벨루테 수프 + 따뜻한 우유', line:'"몸 녹이고 바로 푹 자야 해. 설거지는 신경 쓰지 마♡"'},
+      {dish:'바질 페스토 파니니 + 페퍼민트 티', line:'"지친 날엔 향긋한 허브 향이 제일 좋아. 천천히 먹어."'},
+      {dish:'버터 갈릭 브리오슈 + 꿀 생강차', line:'"따뜻하게 데워뒀어. 방 앞까지 가져다줄까, piccola?"'}
     ],
     blue: [
       {dish:'다크 초콜릿 퐁당 + 바닐라 젤라또', line:'"기분 가라앉을 땐 단 게 최고야. 아무 말 안 해도 돼, piccola."'},
-      {dish:'시나몬 애플 타르트 + 뱅쇼', line:'"달콤한 냄새 맡으면 조금 나아질 거야. 주방으로 와♡"'}
+      {dish:'시나몬 애플 타르트 + 뱅쇼', line:'"달콤한 냄새 맡으면 조금 나아질 거야. 주방으로 와♡"'},
+      {dish:'라즈베리 판나코타 + 로제 스파클링', line:'"네 표정 풀릴 때까지 디저트는 무제한이야, mia piccola."'},
+      {dish:'헤이즐넛 크림 칸놀리 + 핫초코', line:'"시칠리아식으로 바삭하게 채워줄게. 한 입 먹으면 웃음 날 거야♡"'},
+      {dish:'카라멜라이즈드 무화과 타르트 + 모스카토', line:'"오늘 있었던 안 좋은 일은 다 잊어. 여기선 달콤한 것만."'}
     ],
     bored: [
       {dish:'부라타 치즈 샐러드 + 프로슈토 플래터', line:'"심심하면 주방 와서 내 옆에 앉아. 간 봐줄 사람 필요해."'},
-      {dish:'수제 티라미수 + 에스프레소 마티니', line:'"레이 원두는 안 썼어, 걱정 마. 오늘 밤은 나랑 놀자, piccola♡"'}
+      {dish:'수제 티라미수 + 에스프레소 마티니', line:'"레이 원두는 안 썼어, 걱정 마. 오늘 밤은 나랑 놀자, piccola♡"'},
+      {dish:'트러플 감자튀김 + 아페롤 스프리츠', line:'"야식엔 바삭한 게 최고지! 건우 오기 전에 둘이 먼저 먹자."'},
+      {dish:'구운 브리 치즈 & 꿀 견과류 + 화이트 상그리아', line:'"와인 잔 부딪히면서 수다 떨자. 오늘 밤 시간 많아♡"'},
+      {dish:'마르게리타 플랫브레드 + 레몬첼로 칵테일', line:'"오븐에서 갓 구운 치즈 늘어나는 거 보면 심심할 틈 없을걸?"'}
     ]
   };
+  var __lastDantePick = {};
 
   function readJson(k, fb){
     try{ var s=localStorage.getItem(k); return s?JSON.parse(s):fb; }catch(_e){ return fb; }
@@ -15947,6 +15966,27 @@ try{
   }
 
   function openDanteWineModal(){
+    var lastMood = 'hungry';
+    function renderPick(body, mood){
+      lastMood = mood || lastMood || 'hungry';
+      var list = DANTE_PAIRINGS[lastMood] || DANTE_PAIRINGS.hungry;
+      var prevIdx = typeof __lastDantePick[lastMood] === 'number' ? __lastDantePick[lastMood] : -1;
+      var idx = Math.floor(Math.random()*list.length);
+      if(list.length > 1 && idx === prevIdx) idx = (idx + 1 + Math.floor(Math.random()*(list.length - 1))) % list.length;
+      __lastDantePick[lastMood] = idx;
+      var pick = list[idx];
+      var heist = Math.random() < 0.22;
+      var outHtml = '<div class="ph-ult-card"><div style="color:#f0d88b;font-weight:700">🍽️ ' + escSafe(pick.dish) + '</div><div style="margin-top:4px">' + escSafe(pick.line) + '</div></div>';
+      if(heist){
+        outHtml += '<div class="ph-ult-card" style="border-color:rgba(79,127,194,0.55);background:rgba(30,58,95,0.28)"><b style="color:#93c5fd">🍷 레온 서재 와인 서리 발각!</b><br>단테가 레온의 1998 Barolo를 몰래 꺼내왔습니다.<br><span style="color:#bfdbfe">레온: "…단테. 지금 주방으로 내려간다."</span></div>';
+        unlockEgg('barolo_heist');
+      }
+      outHtml += '<div class="ph-ult-btn-row"><button type="button" class="ph-ult-action" data-reroll-dante="1">🔄 다른 야식 추천받기</button></div>';
+      var out = body.querySelector('#ph-ult-dante-out');
+      out.innerHTML = outHtml;
+      var rb = out.querySelector('[data-reroll-dante]');
+      if(rb) rb.addEventListener('click', function(){ renderPick(body, lastMood); });
+    }
     var html = '<div class="ph-ult-card">오늘 기분이 어때, piccola? 딱 맞는 야식과 음료를 골라줄게.</div>'
       + '<div class="ph-ult-btn-row">'
       + '<button type="button" class="ph-ult-action" data-mood="hungry">🍝 배고파요</button>'
@@ -15957,18 +15997,7 @@ try{
       + '<div id="ph-ult-dante-out" style="margin-top:10px"></div>';
     openModal('🍷 단테의 비밀 야식 & 와인 추천', html, function(body){
       body.querySelectorAll('[data-mood]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          var mood = btn.getAttribute('data-mood');
-          var list = DANTE_PAIRINGS[mood] || DANTE_PAIRINGS.hungry;
-          var pick = list[Math.floor(Math.random()*list.length)];
-          var heist = Math.random() < 0.22;
-          var outHtml = '<div class="ph-ult-card"><div style="color:#f0d88b;font-weight:700">🍽️ ' + escSafe(pick.dish) + '</div><div style="margin-top:4px">' + escSafe(pick.line) + '</div></div>';
-          if(heist){
-            outHtml += '<div class="ph-ult-card" style="border-color:rgba(79,127,194,0.55);background:rgba(30,58,95,0.28)"><b style="color:#93c5fd">🍷 레온 서재 와인 서리 발각!</b><br>단테가 레온의 1998 Barolo를 몰래 꺼내왔습니다.<br><span style="color:#bfdbfe">레온: "…단테. 지금 주방으로 내려간다."</span></div>';
-            unlockEgg('barolo_heist');
-          }
-          body.querySelector('#ph-ult-dante-out').innerHTML = outHtml;
-        });
+        btn.addEventListener('click', function(){ renderPick(body, btn.getAttribute('data-mood')); });
       });
     });
   }
@@ -16583,6 +16612,8 @@ try{
   }
 
   window.__phMountLiveSearch = mountLiveSearch;
+  window.__phEnhanceMemo = enhanceMemoPanel;
+  window.__phEnhanceAff = enhanceAffectionPanel;
 
   function bootUltimatePhone(){
     var root = getRoot();
@@ -16870,21 +16901,21 @@ var PACKAGE_ARRIVAL_POOL=['방금 도착','3분 전 도착','9분 전 도착','1
 
 var LAUNDRY_FINDING_POOL=[
 
-  {text:'건우 후드 집업 소매에 토마토 소스 얼룩',note:'유저: 또 주방에서 급하게 먹었나?'},
+  {text:'건우 후드 집업 소매에 토마토 소스 얼룩',note:'또 주방에서 급하게 먹었나?'},
 
-  {text:'레이 검은 후드 주머니에서 카페 영수증',note:'유저: 새벽에 또 밖에 다녀왔나?'},
+  {text:'레이 검은 후드 주머니에서 카페 영수증',note:'새벽에 또 밖에 다녀왔나?'},
 
-  {text:'엔조 셔츠 커프에 실밥 풀림',note:'유저: 손이 많이 갔던 날 같네.'},
+  {text:'엔조 셔츠 커프에 실밥 풀림',note:'손이 많이 갔던 날 같네.'},
 
-  {text:'시현 셔츠 칼라에 은은한 허브향',note:'유저: 아침 차 준비하다 묻은 듯.'},
+  {text:'시현 셔츠 칼라에 은은한 허브향',note:'아침 차 준비하다 묻은 듯.'},
 
-  {text:'단테 앞치마에 와인 자국 한 방울',note:'유저: 저녁 준비 시작했구나.'},
+  {text:'단테 앞치마에 와인 자국 한 방울',note:'저녁 준비 시작했구나.'},
 
-  {text:'에즈라 티셔츠에 옅은 물감 얼룩',note:'유저: 오늘도 밤샘 작업했나 보다.'},
+  {text:'에즈라 티셔츠에 옅은 물감 얼룩',note:'오늘도 밤샘 작업했나 보다.'},
 
-  {text:'레온 셔츠 소매에 향수 잔향',note:'유저: 아침 미팅 다녀온 티가 난다.'},
+  {text:'레온 셔츠 소매에 향수 잔향',note:'아침 미팅 다녀온 티가 난다.'},
 
-  {text:'이든 셔츠 단추 하나 느슨함',note:'유저: 출근 전에 다시 고쳐야겠다.'}
+  {text:'이든 셔츠 단추 하나 느슨함',note:'출근 전에 다시 고쳐야겠다.'}
 
 ];
 
@@ -17012,11 +17043,11 @@ function generateLaundryRows(){
 
   var findingPool=(Array.isArray(LAUNDRY_FINDING_POOL)&&LAUNDRY_FINDING_POOL.length)?LAUNDRY_FINDING_POOL:[
 
-    {text:'건우 후드 집업 소매에 토마토 소스 얼룩',note:'유저: 또 주방에서 급하게 먹었나?'},
+    {text:'건우 후드 집업 소매에 토마토 소스 얼룩',note:'또 주방에서 급하게 먹었나?'},
 
-    {text:'레이 검은 후드 주머니에서 카페 영수증',note:'유저: 새벽에 또 밖에 다녀왔나?'},
+    {text:'레이 검은 후드 주머니에서 카페 영수증',note:'새벽에 또 밖에 다녀왔나?'},
 
-    {text:'엔조 셔츠 커프에 실밥 풀림',note:'유저: 손이 많이 갔던 날 같네.'}
+    {text:'엔조 셔츠 커프에 실밥 풀림',note:'손이 많이 갔던 날 같네.'}
 
   ];
 
@@ -17036,7 +17067,7 @@ function generateLaundryRows(){
 
   findings.forEach(function(f){
 
-    rows.push((f.text||'미확인 빨래')+'|'+(f.note||'유저: 나중에 확인.'));
+    rows.push((f.text||'미확인 빨래')+'|'+(f.note||'나중에 확인.'));
 
   });
 
